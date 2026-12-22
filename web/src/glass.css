@@ -1,0 +1,128 @@
+/* Glass: everything that floats above the page. It bends light at its rim, lets the
+   colors behind it through, and stays opaque enough to read over any picture.
+   Loaded last, so it only changes how things look, not where they are. */
+:root {
+  --glass: light-dark(rgb(255 251 243 / 0.56), rgb(26 64 54 / 0.56));
+  --glass-thick: light-dark(rgb(255 251 243 / 0.8), rgb(20 52 44 / 0.78));
+  --glass-blur: blur(22px) saturate(1.9);
+  --glass-rim:
+    inset 0 1px 0.5px light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.32)),
+    inset 1px 0 0.5px light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.1)),
+    inset 0 -1px 0.5px light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.13)),
+    0 0 0 0.5px light-dark(rgb(23 54 45 / 0.2), rgb(0 0 0 / 0.5));
+  --glass-shade: 0 8px 28px light-dark(rgb(60 44 16 / 0.18), rgb(0 0 0 / 0.38));
+  --glass-lit: light-dark(rgb(23 54 45 / 0.1), rgb(255 255 255 / 0.15));
+}
+
+[data-slot="sections"], [data-slot="search"] input, [data-slot="top-actions"], [data-slot="mini-player"], [data-slot="menu"] {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-rim), var(--glass-shade);
+}
+
+/* ---- Top: the page slides under loose pieces of glass ---- */
+[data-slot="top"] { background: none; pointer-events: none; }
+[data-slot="top"] > * { pointer-events: auto; }
+[data-slot="top"]::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -20px; background: linear-gradient(var(--ground) 30%, transparent); pointer-events: none; }
+[data-slot="sections"] { padding: 4px; border-radius: 26px; }
+[data-slot="sections"] a { min-height: 40px; color: var(--text); }
+[data-slot="sections"] a:hover { background: var(--glass-lit); }
+[data-slot="sections"] a[aria-current] { background: var(--glass-lit); box-shadow: inset 0 1px 0.5px light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.2)); }
+[data-slot="top-actions"] { padding: 2px; border-radius: 24px; }
+[data-slot="search"] svg { z-index: 1; color: var(--text); }
+[data-slot="search"] input { min-height: 48px; border: 0; border-radius: 24px; }
+[data-slot="search"] svg { top: 14px; left: 15px; }
+
+/* ---- Buttons: the same light on a flat surface, without the cost of blurring ---- */
+.button { border-color: transparent; background: var(--glass-lit); box-shadow: inset 0 1px 0.5px light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.22)), inset 0 -1px 0.5px light-dark(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.08)); transition: background-color 120ms, transform 160ms; }
+.button:hover { background: color-mix(in srgb, var(--text) 18%, transparent); border-color: transparent; }
+.button:active, [data-slot="dropdown"]:active { transform: scale(0.97); }
+.button[data-variant="primary"], .button[data-variant="danger"] { box-shadow: inset 0 1px 0.5px rgb(255 255 255 / 0.45), 0 4px 14px light-dark(rgb(15 92 74 / 0.22), rgb(0 0 0 / 0.25)); }
+.button[data-variant="quiet"] { background: none; box-shadow: none; }
+.button[data-variant="quiet"]:hover { background: var(--glass-lit); }
+
+/* ---- Menus ---- */
+[data-slot="dropdown"] {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-height: 44px; padding: 6px 12px 6px 18px;
+  border: 0; border-radius: 22px; background: var(--glass-lit); color: var(--text); font: inherit; font-weight: 750; text-align: left; cursor: pointer;
+  box-shadow: inset 0 1px 0.5px light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.22)), inset 0 -1px 0.5px light-dark(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.08));
+  transition: background-color 120ms, transform 160ms;
+}
+[data-slot="dropdown"]:hover, [data-slot="dropdown"][aria-expanded="true"] { background: color-mix(in srgb, var(--text) 18%, transparent); }
+[data-slot="dropdown"]:disabled { opacity: 0.5; cursor: default; }
+[data-slot="dropdown"] small { font-weight: 500; color: inherit; opacity: 0.8; }
+[data-slot="dropdown"] span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-slot="dropdown"] svg { flex: none; width: 18px; height: 18px; opacity: 0.75; }
+
+[data-slot="menu"] {
+  background: var(--glass-thick); min-width: 220px; max-width: min(340px, calc(100vw - 16px)); padding: 7px; border-radius: 24px;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  opacity: 0; transform: scale(0.82);
+  transition: opacity 160ms, transform 260ms cubic-bezier(0.25, 1.25, 0.45, 1), display 260ms allow-discrete, overlay 260ms allow-discrete;
+}
+[data-slot="menu"]:popover-open { opacity: 1; transform: none; }
+@starting-style { [data-slot="menu"]:popover-open { opacity: 0; transform: scale(0.82); } }
+[data-slot="menu"]:focus { outline: none; }
+[data-slot="menu"] > * { border-radius: 17px; font-weight: 650; }
+[data-slot="menu"] > :hover, [data-slot="menu"] > [role="option"]:focus { background: var(--glass-lit); outline: none; }
+[data-slot="menu"] > [role="option"]:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); }
+[data-slot="menu"] svg { flex: none; }
+[data-slot="menu"] small { display: block; color: inherit; opacity: 0.8; font-weight: 500; }
+[data-slot="menu"] [role="option"][aria-selected="false"] svg { visibility: hidden; }
+[data-slot="menu"] [role="option"] { user-select: none; -webkit-user-select: none; }
+
+/* ---- Dialogs, the player and things over a video ---- */
+.dialog { border: 0; border-radius: 30px; background: light-dark(rgb(255 250 240 / 0.86), rgb(20 52 44 / 0.84)); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); box-shadow: var(--glass-rim), 0 24px 70px rgb(0 0 0 / 0.4); }
+.dialog::backdrop { background: rgb(6 24 19 / 0.42); }
+[data-slot="mini-now"] { border-radius: 26px; background: none; }
+[data-slot="mini-now"] [data-slot="artwork"] { border-radius: 12px; }
+[data-slot="mini-progress"] { left: 18px; right: 18px; }
+[data-slot="now-title"] .more, [data-slot="upcoming"] .toggle:not([aria-pressed="true"]) { box-shadow: inset 0 1px 0.5px rgb(255 255 255 / 0.4), inset 0 -1px 0.5px rgb(255 255 255 / 0.15); }
+[data-slot="now-playing"] [data-slot="menu"] { color-scheme: dark; --text: #fff; background: rgb(50 58 57 / 0.72); }
+
+[data-slot="video-stage"] { color-scheme: dark; --text: #fff; --glass-lit: rgb(255 255 255 / 0.16); }
+[data-slot="video-stage"] [data-slot="menu"] { background: rgb(38 44 43 / 0.88); }
+[data-slot="video-stage"] header > .icon-button { background: var(--glass-lit); box-shadow: inset 0 1px 0.5px rgb(255 255 255 / 0.35), inset 0 -1px 0.5px rgb(255 255 255 / 0.12); }
+[data-slot="video-stage"] header > .icon-button:hover { background: rgb(255 255 255 / 0.28); }
+[data-slot="next-up"] { border-radius: 30px; background: rgb(22 48 41 / 0.72); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: inset 0 1px 0.5px rgb(255 255 255 / 0.35), inset 0 -1px 0.5px rgb(255 255 255 / 0.14), 0 10px 40px rgb(0 0 0 / 0.5); }
+[data-slot="next-up"] img { border-radius: 16px; }
+
+/* ---- Phones: a bar of glass over the page, with a drop that slides to the open tab ---- */
+@media (max-width: 860px) {
+  :root { --tabs: 74px; }
+  [data-slot="sections"] {
+    inset: auto max(12px, env(safe-area-inset-right)) max(10px, calc(env(safe-area-inset-bottom) - 6px)) max(12px, env(safe-area-inset-left));
+    max-width: 520px; margin-inline: auto; padding: 4px; border: 0; border-radius: 32px;
+  }
+  [data-slot="sections"] a { position: relative; min-width: 0; min-height: 54px; border-radius: 28px; font-size: 0.6875rem; }
+  [data-slot="sections"] a:hover { background: none; }
+  [data-slot="sections"] a[aria-current] { box-shadow: none; }
+  [data-slot="sections"]::before {
+    content: ""; position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / var(--count)); border-radius: 28px;
+    background: var(--glass-lit); box-shadow: inset 0 1px 0.5px light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.28)), inset 0 -1px 0.5px light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.1));
+    transform: translateX(calc(var(--at) * 100%)); transition: transform 420ms cubic-bezier(0.3, 1.3, 0.5, 1), opacity 160ms;
+  }
+  [data-slot="sections"][data-state="elsewhere"]::before { opacity: 0; }
+  /* One row of tabs; long rows, such as many seasons, scroll sideways. */
+  [data-slot="tabs"] { flex-wrap: nowrap; gap: 2px; max-width: calc(100% + 2 * var(--gutter)); margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  [data-slot="tabs"] a { flex: none; padding: 0 13px; }
+  [data-slot="mini-player"] { left: 12px; right: 12px; bottom: calc(6px + var(--tabs) + max(0px, env(safe-area-inset-bottom) - 16px)); max-width: 520px; border-radius: 30px; }
+}
+
+/* ---- Only draw what is near the screen ---- */
+[data-slot="track-row"] { content-visibility: auto; contain-intrinsic-size: auto 61px; }
+[data-slot="track-row"] :focus-visible { outline-offset: -3px; }
+[data-slot="grid"] > li { content-visibility: auto; contain-intrinsic-size: auto 300px; margin: -8px; padding: 8px; }
+[data-slot="shelf"] { content-visibility: auto; contain-intrinsic-size: auto 340px; margin-inline: calc(var(--gutter) * -1); }
+[data-slot="shelf"] h2 { padding-inline: var(--gutter); }
+[data-slot="shelf"] ul { margin-inline: 0; }
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root { --glass: var(--raised); --glass-thick: var(--raised); --glass-blur: none; }
+  .dialog, [data-slot="next-up"], [data-slot="now-playing"] [data-slot="menu"], [data-slot="video-stage"] [data-slot="menu"] { -webkit-backdrop-filter: none; backdrop-filter: none; background: light-dark(#fffaf0, #163a31); }
+  [data-slot="sections"], [data-slot="top-actions"], [data-slot="mini-player"], [data-slot="menu"], [data-slot="search"] input, .button, [data-slot="dropdown"], .dialog { outline: 1px solid var(--line-strong); outline-offset: -1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button:active, [data-slot="dropdown"]:active { transform: none; }
+}

@@ -1,0 +1,17 @@
+node_modules/
+release/
+host/dist/
+*.syso
+ios/build/
+ios/Payload/
+ios/*.xcodeproj/
+ios/*.ipa
+ios/Playloft/Info.plist
+
+# Design guides from elsewhere, used only while building
+.claude/
+skills-lock.json
+
+# These show this computer's name and folders
+screenshots/15-plugin-settings.jpg
+screenshots/24-your-profile.jpg

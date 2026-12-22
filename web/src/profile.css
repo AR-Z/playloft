@@ -1,0 +1,24 @@
+/* ---- Profile pictures and their editor ---- */
+[data-slot="avatar"] { overflow: hidden; }
+[data-slot="avatar"] img { width: 100%; height: 100%; object-fit: cover; }
+[data-slot="me"] { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; width: 100%; }
+[data-slot="me"] strong { flex: 1; min-width: 0; font-size: 1.25rem; overflow-wrap: anywhere; }
+
+.dialog form[data-slot="edit-profile"] { display: grid; justify-items: center; gap: 18px; }
+[data-slot="edit-profile"] .field { width: 100%; }
+[data-slot="edit-profile"] [data-slot="choices"] { justify-content: center; }
+[data-slot="edit-profile"] [data-slot="zoom"] { display: flex; align-items: center; gap: 12px; width: 220px; font-weight: 600; }
+[data-slot="zoom"] [data-slot="slider"] { height: 44px; }
+[data-slot="zoom"] input::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -7.5px; border-radius: 50%; background: var(--action); opacity: 1; }
+[data-slot="zoom"] input:is(:hover, :active)::-webkit-slider-runnable-track { transform: none; }
+[data-slot="zoom"] input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--action); opacity: 1; }
+[data-slot="crop"] { position: relative; width: 220px; height: 220px; border-radius: 50%; overflow: hidden; background: var(--sunk); box-shadow: 0 0 0 3px var(--action); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+[data-slot="crop"]:active { cursor: grabbing; }
+[data-slot="crop"] img { position: absolute; left: 50%; top: 50%; max-width: none; pointer-events: none; }
+
+[data-slot="colors"] { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; margin: 0; padding: 0; border: 0; }
+[data-slot="colors"] legend { padding: 0 0 6px; font-weight: 600; }
+[data-slot="colors"] label { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+[data-slot="colors"] input { appearance: none; width: 34px; height: 34px; margin: 0; border-radius: 50%; background: color-mix(in srgb, var(--who) 82%, #000); cursor: pointer; }
+[data-slot="colors"] input:checked { box-shadow: 0 0 0 3px var(--raised), 0 0 0 5.5px var(--text); }
+[data-slot="colors"] input:focus-visible { outline-offset: 7px; }

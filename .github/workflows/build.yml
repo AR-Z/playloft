@@ -1,0 +1,48 @@
+name: Build
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  hosts:
+    name: Windows and Linux
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-go@v5
+        with: { go-version-file: host/go.mod, cache-dependency-path: host/go.sum }
+      - run: npm ci
+        working-directory: web
+      - run: node scripts/build.mjs
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: go test ./...
+        working-directory: host
+      - uses: actions/upload-artifact@v4
+        with: { name: playloft-hosts, path: release/ }
+
+  ipa:
+    name: iPhone and iPad (unsigned IPA)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+        working-directory: ios
+      - name: Build without a signature
+        working-directory: ios
+        run: >
+          xcodebuild -project Playloft.xcodeproj -scheme Playloft -configuration Release
+          -destination 'generic/platform=iOS' -derivedDataPath build
+          CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Package
+        working-directory: ios
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Playloft.app Payload/
+          zip -qry Playloft-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: playloft-ipa, path: ios/Playloft-unsigned.ipa, if-no-files-found: error }

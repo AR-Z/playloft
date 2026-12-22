@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<title>Name and Logo Options</title>
+<style>
+  body { margin: 0; padding: 40px; width: 1200px; box-sizing: border-box; background: #f2f3f1; color: #16191c; font: 16px/1.45 "Schibsted Grotesk Variable", "Segoe UI", system-ui, sans-serif; }
+  @font-face { font-family: "Schibsted Grotesk Variable"; src: url("../web/node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2"); font-weight: 400 900; }
+  main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  svg { display: block; }
+  .big { width: 100%; height: auto; }
+  .name { display: flex; align-items: center; gap: 12px; margin: 26px 0 6px; font-size: 38px; font-weight: 750; letter-spacing: -0.035em; line-height: 1.1; }
+  p { margin: 0; color: #4c5357; }
+  .sizes { display: flex; align-items: center; gap: 18px; margin-top: 22px; padding: 16px; border-radius: 12px; background: #14181b; }
+</style>
+<svg width="0" height="0" style="position: absolute">
+  <defs>
+    <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3a2fd0" /><stop offset="1" stop-color="#0d0b3b" /></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3a3" /><stop offset="1" stop-color="#ffbf2e" /></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8a5c" /><stop offset="1" stop-color="#f23d3d" /></linearGradient>
+
+    <!-- A play button that is also a fish; the dots are the lights it carries. -->
+    <symbol id="fish" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="22.500" fill="url(#deep)" />
+      <g fill="url(#glow)" stroke="url(#glow)" stroke-width="9" stroke-linejoin="round">
+        <path d="M37 29.500L78 50L37 70.500z" />
+        <path d="M18.500 39.500L30 50L18.500 60.500z" />
+      </g>
+      <circle cx="62" cy="47" r="3.600" fill="#1a1560" />
+      <g fill="#1a1560"><circle cx="42" cy="61.500" r="2.300" /><circle cx="50" cy="58.500" r="2.300" /><circle cx="58" cy="55.500" r="2.300" /></g>
+    </symbol>
+
+    <!-- A gabled loft with a play button for its window. -->
+    <symbol id="loft" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="22.500" fill="#0f5c4a" />
+      <path d="M50 22L80 47V76H20V47z" fill="#ffe9c7" stroke="#ffe9c7" stroke-width="7" stroke-linejoin="round" />
+      <path d="M43 43.500L62.500 56L43 68.500z" fill="#e4572e" stroke="#e4572e" stroke-width="6" stroke-linejoin="round" />
+    </symbol>
+
+    <!-- The bay is a C, and the boat coming out of it is a play button. -->
+    <symbol id="cove" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="22.500" fill="url(#sea)" />
+      <path d="M67.500 27.500A29 29 0 1 0 67.500 72.500" fill="none" stroke="#fff" stroke-width="12.500" stroke-linecap="round" />
+      <path d="M48 39.500L68 50L48 60.500z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round" />
+    </symbol>
+  </defs>
+</svg>
+<main>
+  <section>
+    <svg class="big" viewBox="0 0 100 100"><use href="#fish" /></svg>
+    <div class="name">Lanternfish</div>
+    <p>A fish that carries its own light. A play button that is also the fish.</p>
+    <div class="sizes"><svg width="96" height="96"><use href="#fish" /></svg><svg width="48" height="48"><use href="#fish" /></svg><svg width="32" height="32"><use href="#fish" /></svg><svg width="16" height="16"><use href="#fish" /></svg></div>
+  </section>
+  <section>
+    <svg class="big" viewBox="0 0 100 100"><use href="#loft" /></svg>
+    <div class="name">Playloft</div>
+    <p>The place at home where you keep your things, with play for a window.</p>
+    <div class="sizes"><svg width="96" height="96"><use href="#loft" /></svg><svg width="48" height="48"><use href="#loft" /></svg><svg width="32" height="32"><use href="#loft" /></svg><svg width="16" height="16"><use href="#loft" /></svg></div>
+  </section>
+  <section>
+    <svg class="big" viewBox="0 0 100 100"><use href="#cove" /></svg>
+    <div class="name">Cove</div>
+    <p>Same name, bolder mark: the bay is a C, and play sails out of it.</p>
+    <div class="sizes"><svg width="96" height="96"><use href="#cove" /></svg><svg width="48" height="48"><use href="#cove" /></svg><svg width="32" height="32"><use href="#cove" /></svg><svg width="16" height="16"><use href="#cove" /></svg></div>
+  </section>
+</main>
+</html>

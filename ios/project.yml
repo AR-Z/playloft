@@ -1,0 +1,47 @@
+# XcodeGen turns this into Playloft.xcodeproj: brew install xcodegen && xcodegen generate
+name: Playloft
+options:
+  bundleIdPrefix: app.playloft
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  Playloft:
+    type: application
+    platform: iOS
+    sources: [Playloft]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.playloft.player
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Playloft/Info.plist
+      properties:
+        CFBundleDisplayName: Playloft
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIBackgroundModes: [audio]
+        # Hosts on a home network use plain http, and their addresses are not known in advance.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        NSLocalNetworkUsageDescription: Playloft finds and plays from the hosts on your network.
+        NSBonjourServices: ["_playloft._tcp"]
+        # The file picker offers the camera when adding files to a host; without these, iOS closes the app.
+        NSCameraUsageDescription: Playloft uses the camera when you take a profile photo or record a video to add to your host.
+        NSMicrophoneUsageDescription: Playloft records sound for videos that you add to your host.
+        # Downloads show up in the Files app, so other players can open them.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
